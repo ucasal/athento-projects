@@ -50,7 +50,8 @@ class RechazaPrograma3(DocumentOperation):
 
             # 2. Obtener motivo de rechazo
             comment = str(fil.gmv("metadata.delivery.comment") or "").strip() #link publico            
-            motivo = str(fil.gmv("metadata.programas_motivo_de_rechazo") or "").strip() + comment
+            motivo_formulario = str(fil.gmv("metadata.programas_motivo_de_rechazo") or "").strip() 
+            motivo = motivo_formulario + comment
             if motivo == "":
                 error = "Debe ingresar un motivo de rechazo para continuar."                
                 raise AthentoseError(error)
