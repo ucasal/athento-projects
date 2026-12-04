@@ -153,6 +153,19 @@ class UcasalConfig:
 
     def get_password()->str:
         return SAC.get_str('ucasal.password')
+
+    # conexion + nacho
+    @staticmethod
+    def programas_jwt_url()->str:
+        return SAC.get_str('ucasal.programas.jwt.url')
+
+    @staticmethod
+    def programas_jwt_user()->str:
+        return SAC.get_str('ucasal.programas.jwt.usuario')
+
+    @staticmethod
+    def programas_jwt_password()->str:
+        return SAC.get_str('ucasal.programas.jwt.clave', is_secret=True) 
         
 
 def default_permissions(func):

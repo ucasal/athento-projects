@@ -5,6 +5,10 @@ from custom.sp_libs.python.logging import SpLogger
 from custom.ucasal2.utils import UcasalConfig
 
 
+class ProgramaEstadoUcasal:
+    RECHAZADO = 1
+    FIRMADO = 5
+
 class ProgramasServices:
     logger = SpLogger("athentose", "ProgramasServices")
 
@@ -15,6 +19,29 @@ class ProgramasServices:
     def get_callback_url(cls, uuid: str) -> str:
         base = UcasalConfig.programas_bfaresponse_endpoint().rstrip("/")
         return f"{base}/{uuid}/bfaresponse"
+
+    @classmethod
+    def get_jwt(cls) -> str:
+        logger = cls.logger
+        logger.entry()
+        try:
+            resp = requests.post(
+                url=UcasalConfig.programas_jwt_url(),
+                files={
+                    "usuario": (None, UcasalConfig.programas_jwt_user()),
+                    "clave": (None, UcasalConfig.programas_jwt_password()),
+                },
+                timeout=30,
+                verify=cls.VERIFY_CERTIFICATE,
+            )
+        except requests.RequestException as e:
+            raise AthentoseError(f"Error de conexión obteniendo JWT de programas: {e}") from e
+ 
+        if resp.status_code != requests.codes.ok:
+            raise AthentoseError(
+                f"Error obteniendo JWT de programas - Status: {resp.status_code}, Body: {resp.text[:300]}"
+            )
+        return logger.exit(resp.text.strip())
 
     @classmethod
     def notify_change_state(cls, auth_token: str, uuid: str, state: int):
@@ -53,3 +80,45 @@ class ProgramasServices:
             raise AthentoseError(
                 f"Error notificando estado del programa a UCASAL: {e}"
             ) from e
+
+    @classmethod
+    def update_state(cls, uuid: str, state: int, motivo: str = None):
+        logger = cls.logger
+        logger.entry()
+
+        motivo = (motivo or "").strip()
+        if state == ProgramaEstadoUcasal.RECHAZADO and not motivo:
+            raise AthentoseError("El motivo es obligatorio para rechazar el programa (estado 1).")
+
+        data = {"estado": state}
+        if motivo:
+            data["motivo"] = motivo
+
+        endpoint = f"{UcasalConfig.programas_change_state_svc_url().rstrip('/')}/{uuid}"
+        headers = {
+            "Authorization": f"Bearer {cls.get_jwt()}",
+            "Content-Type": "application/json",
+        }
+
+        try:
+            logger.debug(f"[Programas] PATCH {endpoint} payload={data}")
+            resp = requests.patch(
+                url=endpoint,
+                json=data,
+                headers=headers,
+                timeout=30,
+                verify=cls.VERIFY_CERTIFICATE,
+            )
+        except requests.RequestException as e:
+            raise AthentoseError(f"Error de conexión actualizando estado {state} del programa {uuid}: {e}") from e
+
+        body = resp.text[:500] if resp.text else "N/A"
+        logger.debug(f"[Programas] Respuesta UCASAL ({resp.status_code}): {body}")
+
+        if not resp.ok:
+            raise AthentoseError(
+                f"UCASAL rechazó el cambio a estado {state} del programa {uuid} - "
+                f"Status: {resp.status_code}, Body: {body}"
+            )
+        return logger.exit(resp)
+

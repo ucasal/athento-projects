@@ -10,7 +10,7 @@ from custom.ucasal2.utils import (
     UcasalConfig,
 )
 from custom.ucasal2.external_services.ucasal.ucasal_services import UcasalServices
-from custom.ucasal2.external_services.ucasal.programas_services import ProgramasServices
+from custom.ucasal2.external_services.ucasal.programas_services import ProgramasServices, ProgramaEstadoUcasal
 from file.foperations import op_send_by_email
 
 @default_permissions
@@ -39,14 +39,9 @@ def bfaresponse(request, uuid):
         fil.set_metadata("estado", ProgramasStates.firmado, overwrite=True)
         fil.set_feature("registro_blockchain", "success")
 
-        auth_token = UcasalServices.get_auth_token(
-            user=UcasalConfig.token_svc_user(),
-            password=UcasalConfig.token_svc_password()
-        )
-        ProgramasServices.notify_change_state(
-            auth_token=auth_token,
+        ProgramasServices.update_state(
             uuid=uuid,
-            state=5,
+            state=ProgramaEstadoUcasal.FIRMADO,
         )
 
         op_send_by_email.run(

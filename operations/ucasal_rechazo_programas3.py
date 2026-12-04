@@ -7,6 +7,7 @@ from django.http import HttpResponse
 from custom.sp_libs.python.logging import SpLogger, SpFeatureLogger, NullSpFeatureLogger
 from file.foperations import op_send_by_email
 from custom.ucasal2.utils import ProgramasStates, UcasalConfig
+from custom.ucasal2.external_services.ucasal.programas_services import ProgramasServices, ProgramaEstadoUcasal
 from datetime import datetime
 import time
 import pytz
@@ -51,10 +52,18 @@ class RechazaPrograma3(DocumentOperation):
             # 2. Obtener motivo de rechazo
             comment = str(fil.gmv("metadata.delivery.comment") or "").strip() #link publico            
             motivo_formulario = str(fil.gmv("metadata.programas_motivo_de_rechazo") or "").strip() 
-            motivo = motivo_formulario + comment
+            motivo = motivo_formulario or comment
             if motivo == "":
                 error = "Debe ingresar un motivo de rechazo para continuar."                
                 raise AthentoseError(error)
+
+            # Notificar rechazo a UCASAL (estado 1 + motivo) antes de cambiar el estado en Athento
+            ProgramasServices.update_state(
+                uuid=uuid,
+                state=ProgramaEstadoUcasal.RECHAZADO,
+                motivo=motivo,
+            )
+            flogger.entry("Rechazo notificado a UCASAL (estado 1)")
 
             # 3. Persistir motivo y cambiar estado a RECHAZADO
             fil.set_metadata(
@@ -67,18 +76,6 @@ class RechazaPrograma3(DocumentOperation):
             if fil.life_cycle_state:
                 fil.change_life_cycle_state(ProgramasStates.rechazado, force_transition=True)
 
-            # 4. Notificar rechazo a UCASAL
-            try:
-                response = requests.post(
-                    UcasalConfig.programas_rejection_url(),                    
-                    json={"status": "4", "uuid": uuid},
-                    verify=False,
-                    timeout=30,
-                )
-                flogger.entry(f"Notificación rechazo enviada a UCASAL - Status: {response.status_code}, Response: {response.text[:200]}")
-            except Exception as notif_err:
-                flogger.entry(f"Error al notificar rechazo a UCASAL: {str(notif_err)}")
-
             # 5. Guardar fecha de rechazo del programa
             tz = pytz.timezone("America/Argentina/Buenos_Aires")
             date_str = datetime.now(tz=tz).strftime("%Y-%m-%d")
@@ -86,7 +83,6 @@ class RechazaPrograma3(DocumentOperation):
 
             flogger.debug("Programa rechazado exitosamente")
             flogger.debug("ultima actualizacion")
-            fil.set_feature("debug xxx ", "xxx", overwrite=True)
 
             #delete programa
             url_api = UcasalConfig.get_url_api().replace(
