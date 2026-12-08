@@ -135,11 +135,11 @@ class UcasalConfig:
     
     @staticmethod
     def programas_approve_url()->str:
-        return SAC.get_str('ucasal.programas.approve_url')    
+        return SAC.get_str('ucasal.programas.approve_url')   #old 
 
     @staticmethod
     def programas_rejection_url()->str:
-        return SAC.get_str('ucasal.programas.rejection_url')
+        return SAC.get_str('ucasal.programas.rejection_url')#old
 
     @staticmethod
     def programas_change_state_svc_url()->str:
@@ -166,6 +166,14 @@ class UcasalConfig:
     @staticmethod
     def programas_jwt_password()->str:
         return SAC.get_str('ucasal.programas.jwt.clave', is_secret=True) 
+
+    @staticmethod
+    def programas_firmar()->str:
+        return SAC.get_str('ucasal.programas.jwt.firmar')
+
+    @staticmethod
+    def programas_rechazar()->str:
+        return SAC.get_str('ucasal.programas.jwt.rechazar')
         
 
 def default_permissions(func):
