@@ -39,10 +39,20 @@ def bfaresponse(request, uuid):
         fil.set_metadata("estado", ProgramasStates.firmado, overwrite=True)
         fil.set_feature("registro_blockchain", "success")
 
-        ProgramasServices.update_state(
+        auth_token = UcasalServices.get_auth_token(
+            user=UcasalConfig.token_svc_user(),
+            password=UcasalConfig.token_svc_password()
+        )
+        ProgramasServices.notify_change_state(
+            auth_token=auth_token,
             uuid=uuid,
             state=ProgramaEstadoUcasal.FIRMADO,
         )
+
+        """ProgramasServices.update_state(
+            uuid=uuid,
+            state=ProgramaEstadoUcasal.FIRMADO,
+        )"""
 
         op_send_by_email.run(
             uuid,
