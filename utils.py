@@ -168,12 +168,10 @@ class UcasalConfig:
         return SAC.get_str('ucasal.programas.jwt.clave', is_secret=True) 
 
     @staticmethod
-    def programas_firmar()->str:
-        return SAC.get_str('ucasal.programas.jwt.firmar')
+    def programas_ucasal_estados()->str: #https://sistemasweb-desa.ucasal.edu.ar/perfil-alumno/v1/programa-catedra/{uuid}
+        return SAC.get_str('ucasal.programas.jwt.estado')
 
-    @staticmethod
-    def programas_rechazar()->str:
-        return SAC.get_str('ucasal.programas.jwt.rechazar')
+   
         
 
 def default_permissions(func):
