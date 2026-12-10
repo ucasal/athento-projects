@@ -61,7 +61,7 @@ class RechazaPrograma3(DocumentOperation):
             ProgramasServices.update_state(
                 uuid=uuid,
                 state=ProgramaEstadoUcasal.RECHAZADO,
-                motivo=motivo,
+                motivo=motivo
             )
             """
             # 4. Notificar rechazo a UCASAL
