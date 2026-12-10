@@ -282,6 +282,124 @@ class FirmaProgramaOTP2(DocumentOperation):
             flogger.entry("Enviando notificación de actualización de estado a UCASAL")
 
             area = ProgramasStates.firmado
+            nombre_serie = fil.serie.name 
+            if(nombre_serie =='programas_trabajo_social'):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='Jefe_Carrera_Trabajo_Social',
+                        area=area  
+                    )
+            elif(nombre_serie =='programas_turismo'):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='Jefe_Carrera_Turismo',
+                        area=area)
+            elif(nombre_serie =='programas_salud'):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='Jefe_Carrera_Salud',
+                        area=area)
+            elif(nombre_serie ==''):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='DECANO',
+                        area=area)
+            elif(nombre_serie =='programas_buenos_aires'):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='Jefe_Carrera_Buenos_Aires',
+                        area=area)
+            elif(nombre_serie =='programas_negocios'):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='Jefe_Carrera_Negocios',
+                        area=area)
+            elif(nombre_serie =='programas_musica'):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='Jefe_Carrera_Musica',
+                        area=area)
+            elif(nombre_serie =='programas_vice_rectorado'):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='Jefe_Carrera_Vice_Rectorado',
+                        area=area)
+            elif(nombre_serie =='programas_educacion_fisica'):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='Jefe_Carrera_Educacion_Fisica',
+                        area=area)
+            elif(nombre_serie =='programas_artes_ciencias'):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='Jefe_Carrera_Artes_Ciencias',
+                        area=area)
+            elif(nombre_serie =='programas_ciencias_juridicas'):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='Jefe_Carrera_Juridicas',
+                        area=area)
+            elif(nombre_serie =='programas_agrarias_veterinarias'):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='Jefe_Carrera_Veterinarias',
+                        area=area)
+            elif(nombre_serie =='programas_educacion'):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='Jefe_Carrera_Educacion',
+                        area=area)
+            elif(nombre_serie =='programas_arquitextura'):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='Jefe_Carrera_Arquitextura',
+                        area=area)
+            elif(nombre_serie =='programas_teologia_filosofia'):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='Jefe_Carrera_Teologia',
+                        area=area)
+            elif(nombre_serie =='programas_ingenieria'):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='Jefe_Carrera_Ingenieria',
+                        area=area)
+            elif(nombre_serie =='programas_vicerectorado_tecnologia'):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='Jefe_Carrera_Tecnologia',
+                        area=area)
+            elif(nombre_serie =='programas_instituto_familia'):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='Jefe_Carrera_Familia_Vida',
+                        area=area)
+            elif(nombre_serie =='programas_economia_administracion'):
+                op_send_by_email.run(
+                        uuid,
+                        notifications_template='titulos_notificacion_validacion',
+                        send_to_groups='Jefe_Carrera_Economia_Adm',
+                        area=area)            
+
+
             op_send_by_email.run(
                 uuid,
                 notifications_template="programas_notificacion_firmada",
