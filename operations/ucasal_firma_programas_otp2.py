@@ -10,7 +10,7 @@ from django.core.files import File as DjangoFile
 from django_currentuser.middleware import get_current_user
 from file.foperations import op_send_by_email
 from custom.ucasal2.external_services.ucasal.ucasal_services import UcasalServices
-from custom.ucasal2.external_services.ucasal.programas_services import ProgramasServices
+from custom.ucasal2.external_services.ucasal.programas_services import ProgramasServices, ProgramaEstadoUcasal
 from custom.ucasal2.utils import UcasalConfig
 from custom.ucasal2.utils import is_digit, get_mail_for_otp, get_arg_time, get_pdf_hash, ProgramasStates
 from custom.sp_libs.python.sp_pdf_otp_simple_signer.sp_pdf_otp_simple_signer import (
