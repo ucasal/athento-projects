@@ -23,7 +23,7 @@ class ProgramasServices:
     @classmethod
     def get_jwt(cls) -> str:
         logger = cls.logger
-        logger.entry()
+        logger.entry("Token URL:"+UcasalConfig.token_svc_url()+" User:"+UcasalConfig.token_svc_user()+" Password:"+UcasalConfig.token_svc_password())
         try:
             resp = requests.post(
                 url=UcasalConfig.token_svc_url(),
