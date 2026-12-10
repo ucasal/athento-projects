@@ -200,7 +200,7 @@ class FirmaProgramaOTP2(DocumentOperation):
                     image_path=qr_image_tmp_path,
                     image_text=qr_text,
                     x=420,
-                    y=60,
+                    y=50,
                     width=60,
                     height=60,
                 )
