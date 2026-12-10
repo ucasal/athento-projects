@@ -280,7 +280,7 @@ class FirmaProgramaOTP2(DocumentOperation):
                 overwrite=True,
             )
             flogger.entry("Enviando notificación de actualización de estado a UCASAL")
-            flogger.debug("ultima actualizacion 2026")
+            flogger.debug("ultima actualizacion 2026-12")
             ProgramasServices.update_state(
                 uuid=uuid,
                 state=ProgramaEstadoUcasal.FIRMADO,
