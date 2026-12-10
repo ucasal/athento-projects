@@ -58,12 +58,12 @@ class RechazaPrograma3(DocumentOperation):
                 raise AthentoseError(error)
 
             # Notificar rechazo a UCASAL (estado 1 + motivo) antes de cambiar el estado en Athento
-            """ProgramasServices.update_state(
+            ProgramasServices.update_state(
                 uuid=uuid,
                 state=ProgramaEstadoUcasal.RECHAZADO,
                 motivo=motivo,
-            )"""
-            
+            )
+            """
             # 4. Notificar rechazo a UCASAL
             try:
                 response = requests.post(
@@ -75,7 +75,7 @@ class RechazaPrograma3(DocumentOperation):
                 flogger.entry(f"Notificación rechazo enviada a UCASAL - Status: {response.status_code}, Response: {response.text[:200]}")
             except Exception as notif_err:
                 flogger.entry(f"Error al notificar rechazo a UCASAL: {str(notif_err)}")
-
+            """
             flogger.entry("Rechazo notificado a UCASAL (estado 1)")
 
             # 3. Persistir motivo y cambiar estado a RECHAZADO

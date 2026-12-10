@@ -94,7 +94,7 @@ class ProgramasServices:
         if motivo:
             data["motivo"] = motivo
 
-        endpoint = f"{UcasalConfig.programas_change_state_svc_url().rstrip('/')}/{uuid}"
+        endpoint = f"{UcasalConfig.programas_ucasal_estados().rstrip('/')}/{uuid}"
         headers = {
             "Authorization": f"Bearer {cls.get_jwt()}",
             "Content-Type": "application/json",

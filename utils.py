@@ -168,7 +168,7 @@ class UcasalConfig:
         return SAC.get_str('ucasal.programas.jwt.clave', is_secret=True) 
 
     @staticmethod
-    def programas_ucasal_estados()->str: #https://sistemasweb-desa.ucasal.edu.ar/perfil-alumno/v1/programa-catedra/{uuid}
+    def programas_ucasal_estados()->str: #https://backprod.ucasal.edu.ar/testing/v1/alumnos/v1/programa-catedra/{{uuid}}
         return SAC.get_str('ucasal.programas.jwt.estado')
 
    
