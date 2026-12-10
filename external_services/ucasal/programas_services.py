@@ -91,7 +91,7 @@ class ProgramasServices:
 
         data = {"estado": state}
         if motivo:
-            data["motivo"] = motivo
+            data = {"estado": state, "motivo":motivo} 
 
         endpoint = UcasalConfig.programas_ucasal_estados().replace("{{uuid}}", uuid)
         headers = {
