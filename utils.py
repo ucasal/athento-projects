@@ -155,18 +155,7 @@ class UcasalConfig:
         return SAC.get_str('ucasal.password')
 
     # conexion + nacho
-    @staticmethod
-    def programas_jwt_url()->str:
-        return SAC.get_str('ucasal.programas.jwt.url')
-
-    @staticmethod
-    def programas_jwt_user()->str:
-        return SAC.get_str('ucasal.programas.jwt.usuario')
-
-    @staticmethod
-    def programas_jwt_password()->str:
-        return SAC.get_str('ucasal.programas.jwt.clave', is_secret=True) 
-
+    
     @staticmethod
     def programas_ucasal_estados()->str: #https://backprod.ucasal.edu.ar/testing/v1/alumnos/v1/programa-catedra/{{uuid}}
         return SAC.get_str('ucasal.programas.jwt.estado')

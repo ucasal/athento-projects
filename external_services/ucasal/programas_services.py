@@ -26,10 +26,10 @@ class ProgramasServices:
         logger.entry()
         try:
             resp = requests.post(
-                url=UcasalConfig.programas_jwt_url(),
+                url=UcasalConfig.token_svc_url(),
                 files={
-                    "usuario": (None, UcasalConfig.programas_jwt_user()),
-                    "clave": (None, UcasalConfig.programas_jwt_password()),
+                    "usuario": (None, UcasalConfig.token_svc_user()),
+                    "clave": (None, UcasalConfig.token_svc_password()),
                 },
                 timeout=30,
                 verify=cls.VERIFY_CERTIFICATE,
