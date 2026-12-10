@@ -98,6 +98,7 @@ class RechazaPrograma3(DocumentOperation):
             flogger.debug("ultima actualizacion")
 
             #delete programa
+            """
             url_api = UcasalConfig.get_url_api().replace(
                 "{{uuid}}", uuid
             )
@@ -106,7 +107,7 @@ class RechazaPrograma3(DocumentOperation):
             password = UcasalConfig.get_password()
             data = f'usuario={user}&clave={password}' 
             response = requests.delete(url=url_api, data=data, headers=headers)            
-
+            """
             op_send_by_email.run(uuid,
                 notifications_template="programas_notificacion_rechazo",
                 send_to_groups='Docentes',
