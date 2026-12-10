@@ -95,7 +95,7 @@ class RechazaPrograma3(DocumentOperation):
             fil.set_metadata("metadata.programas_fecha_rechazo", date_str, overwrite=True)
 
             flogger.debug("Programa rechazado exitosamente")
-            flogger.debug("ultima actualizacion")
+            flogger.debug("ultima actualizacion 2026")
 
             #delete programa
             """

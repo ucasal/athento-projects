@@ -280,6 +280,7 @@ class FirmaProgramaOTP2(DocumentOperation):
                 overwrite=True,
             )
             flogger.entry("Enviando notificación de actualización de estado a UCASAL")
+            flogger.debug("ultima actualizacion 2026")
 
             area = ProgramasStates.firmado
             nombre_serie = fil.serie.name 
