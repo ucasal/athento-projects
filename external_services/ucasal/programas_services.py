@@ -23,7 +23,7 @@ class ProgramasServices:
     @classmethod
     def get_jwt(cls) -> str:
         logger = cls.logger
-        logger.entry("Token URL:"+UcasalConfig.token_svc_url()+" User:"+UcasalConfig.token_svc_user()+" Password:"+UcasalConfig.token_svc_password())
+        #logger.entry("Token URL:"+UcasalConfig.token_svc_url()+" User:"+UcasalConfig.token_svc_user()+" Password:"+UcasalConfig.token_svc_password())
         try:
             resp = requests.post(
                 url=UcasalConfig.token_svc_url(),
@@ -49,8 +49,7 @@ class ProgramasServices:
         logger.entry()
 
         try:
-            base = UcasalConfig.programas_change_state_svc_url().rstrip("/")
-            endpoint = f"{base}/{uuid}"
+            endpoint = UcasalConfig.programas_ucasal_estados().replace("{{uuid}}", uuid)
             data = {"estado": state}
             headers = {
                 "Authorization": f"Bearer {auth_token}",
@@ -94,7 +93,7 @@ class ProgramasServices:
         if motivo:
             data["motivo"] = motivo
 
-        endpoint = f"{UcasalConfig.programas_ucasal_estados().rstrip('/')}/{uuid}"
+        endpoint = UcasalConfig.programas_ucasal_estados().replace("{{uuid}}", uuid)
         headers = {
             "Authorization": f"Bearer {cls.get_jwt()}",
             "Content-Type": "application/json",
