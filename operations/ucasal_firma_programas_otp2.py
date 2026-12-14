@@ -284,7 +284,7 @@ class FirmaProgramaOTP2(DocumentOperation):
                 state=ProgramaEstadoUcasal.FIRMADO,
             )
 
-            fecha_firma_docente = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            fecha_firma_docente = day +"/"+ month +"/"+ year
             fil.gmv("metadata.programas_fecha_firma_docente", fecha_firma_docente)  
 
             area = ProgramasStates.firmado
