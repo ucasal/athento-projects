@@ -6,12 +6,12 @@ from django.utils.translation import gettext as _
 from django.http import HttpResponse
 from custom.sp_libs.python.logging import SpLogger, SpFeatureLogger, NullSpFeatureLogger
 from file.foperations import op_send_by_email
-from custom.ucasal2.utils import ProgramasStates, UcasalConfig
+from custom.ucasal2.utils import ProgramasStates
 from custom.ucasal2.external_services.ucasal.programas_services import ProgramasServices, ProgramaEstadoUcasal
 from datetime import datetime
 import time
 import pytz
-import requests
+
 
 class RechazaPrograma3(DocumentOperation):
     version = "1.0"
@@ -63,19 +63,7 @@ class RechazaPrograma3(DocumentOperation):
                 state=ProgramaEstadoUcasal.RECHAZADO,
                 motivo=motivo
             )
-            """
-            # 4. Notificar rechazo a UCASAL
-            try:
-                response = requests.post(
-                    UcasalConfig.programas_rejection_url(),                    
-                    json={"status": "4", "uuid": uuid},
-                    verify=False,
-                    timeout=30,
-                )
-                flogger.entry(f"Notificación rechazo enviada a UCASAL - Status: {response.status_code}, Response: {response.text[:200]}")
-            except Exception as notif_err:
-                flogger.entry(f"Error al notificar rechazo a UCASAL: {str(notif_err)}")
-            """
+            
             flogger.entry("Rechazo notificado a UCASAL (estado 1)")
 
             # 3. Persistir motivo y cambiar estado a RECHAZADO
@@ -97,17 +85,7 @@ class RechazaPrograma3(DocumentOperation):
             flogger.debug("Programa rechazado exitosamente")
             flogger.debug("ultima actualizacion 2026-12")
 
-            #delete programa
-            """
-            url_api = UcasalConfig.get_url_api().replace(
-                "{{uuid}}", uuid
-            )
-            headers ={'Content-Type': 'application/x-www-form-urlencoded'}
-            user = UcasalConfig.get_user()
-            password = UcasalConfig.get_password()
-            data = f'usuario={user}&clave={password}' 
-            response = requests.delete(url=url_api, data=data, headers=headers)            
-            """
+            #delete programa            
             op_send_by_email.run(uuid,
                 notifications_template="programas_notificacion_rechazo",
                 send_to_groups='Docentes',

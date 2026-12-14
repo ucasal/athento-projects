@@ -3,7 +3,6 @@
 from operations.classes.document_operation import DocumentOperation
 from custom.sp_libs.python.logging import SpLogger, SpFeatureLogger, NullSpFeatureLogger
 from django.utils.translation import gettext as _
-from django.http import HttpResponse
 
 from core.exceptions import AthentoseError
 from django.core.files import File as DjangoFile
@@ -93,9 +92,7 @@ class FirmaProgramaOTP2(DocumentOperation):
             if not usuario or not getattr(usuario, "is_authenticated", False):
                 flogger.entry("No hay un usuario autenticado para firmar el programa")
                 raise AthentoseError("No hay un usuario autenticado para firmar el programa")
-            """
-            #Aqui estaba el code
-            """
+           
             mail_sg = usuario.email or ""
             nombre_sg = f"{usuario.first_name or ''} {usuario.last_name or ''}".strip()
             if not mail_sg:
@@ -281,10 +278,14 @@ class FirmaProgramaOTP2(DocumentOperation):
             )
             flogger.entry("Enviando notificación de actualización de estado a UCASAL")
             flogger.debug("ultima actualizacion 2026-12")
+            
             ProgramasServices.update_state(
                 uuid=uuid,
                 state=ProgramaEstadoUcasal.FIRMADO,
             )
+
+            fecha_firma_docente = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            fil.gmv("metadata.programas_fecha_firma_docente") = fecha_firma_docente
 
             area = ProgramasStates.firmado
             nombre_serie = fil.serie.name 
