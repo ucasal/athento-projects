@@ -187,7 +187,13 @@ class ApruebaProgramas(DocumentOperation):
                             send_to_groups='Jefe_Carrera_Veterinarias_Produccion_Animal',
                             area=area)
 
-                elif(nombre_serie =='programas_educacion'):
+                elif(nombre_serie =='programas_educacion'): #profesorado de educacion primaria
+                    op_send_by_email.run(
+                            uuid,
+                            notifications_template='programas_notificacion_pendiente_firma',
+                            send_to_groups='Jefe_Carrera_Educacion',
+                            area=area)
+                elif(nombre_serie =='programas_educacion'): 
                     op_send_by_email.run(
                             uuid,
                             notifications_template='programas_notificacion_pendiente_firma',
