@@ -55,11 +55,18 @@ class ApruebaProgramas(DocumentOperation):
                             send_to_groups='Jefe_Carrera_Trabajo_Social',
                             area=area  
                         )
-                elif(nombre_serie =='programas_turismo'):
+
+                elif(nombre_serie =='programas_turismo'):#lic en turismo
                     op_send_by_email.run(
                             uuid,
                             notifications_template='programas_notificacion_pendiente_firma',
                             send_to_groups='Jefe_Carrera_Turismo',
+                            area=area)
+                elif(nombre_serie =='programas_turismo_org_eventos'):
+                    op_send_by_email.run(
+                            uuid,
+                            notifications_template='programas_notificacion_pendiente_firma',
+                            send_to_groups='Jefe_Carrera_Turismo_Org_Eventos',
                             area=area)
 
                 elif(nombre_serie =='programas_salud'): #fonoaudiologia
@@ -86,6 +93,12 @@ class ApruebaProgramas(DocumentOperation):
                             notifications_template='programas_notificacion_pendiente_firma',
                             send_to_groups='Jefe_Carrera_Salud_Terapia_Ocupacional',
                             area=area)
+                elif(nombre_serie =='programas_salud_terapia_podologia'): 
+                    op_send_by_email.run(
+                            uuid,
+                            notifications_template='programas_notificacion_pendiente_firma',
+                            send_to_groups='Jefe_Carrera_Salud_Terapia_Podologia',
+                            area=area)
                 
                 elif(nombre_serie =='programas_buenos_aires'):
                     op_send_by_email.run(
@@ -93,24 +106,28 @@ class ApruebaProgramas(DocumentOperation):
                             notifications_template='programas_notificacion_pendiente_firma',
                             send_to_groups='Jefe_Carrera_Buenos_Aires',
                             area=area)
+
                 elif(nombre_serie =='programas_negocios'):
                     op_send_by_email.run(
                             uuid,
                             notifications_template='programas_notificacion_pendiente_firma',
                             send_to_groups='Jefe_Carrera_Negocios',
                             area=area)
+
                 elif(nombre_serie =='programas_musica'):
                     op_send_by_email.run(
                             uuid,
                             notifications_template='programas_notificacion_pendiente_firma',
                             send_to_groups='Jefe_Carrera_Musica',
                             area=area)
+
                 elif(nombre_serie =='programas_vice_rectorado'):
                     op_send_by_email.run(
                             uuid,
                             notifications_template='programas_notificacion_pendiente_firma',
                             send_to_groups='Jefe_Carrera_Vice_Rectorado',
                             area=area)
+
                 elif(nombre_serie =='programas_educacion_fisica'):
                     op_send_by_email.run(
                             uuid,
@@ -173,6 +190,12 @@ class ApruebaProgramas(DocumentOperation):
                             notifications_template='programas_notificacion_pendiente_firma',
                             send_to_groups='Jefe_Carrera_Juridicas_criminologia',
                             area=area)
+                elif(nombre_serie =='programas_ciencias_juridicas_lic_seguridad'):
+                    op_send_by_email.run(
+                            uuid,
+                            notifications_template='programas_notificacion_pendiente_firma',
+                            send_to_groups='Jefe_Carrera_Juridicas_lic_Seguridad',
+                            area=area)
 
                 elif(nombre_serie =='programas_agrarias_veterinarias'):#veterinaria
                     op_send_by_email.run(
@@ -193,11 +216,23 @@ class ApruebaProgramas(DocumentOperation):
                             notifications_template='programas_notificacion_pendiente_firma',
                             send_to_groups='Jefe_Carrera_Educacion',
                             area=area)
-                elif(nombre_serie =='programas_educacion'): 
+                elif(nombre_serie =='programas_educacion_lic_gestion_edu'): 
                     op_send_by_email.run(
                             uuid,
                             notifications_template='programas_notificacion_pendiente_firma',
-                            send_to_groups='Jefe_Carrera_Educacion',
+                            send_to_groups='Jefe_Carrera_Educacion_Lic_Gestion_Edu',
+                            area=area)
+                elif(nombre_serie =='programas_educacion_formacion_docente'): 
+                    op_send_by_email.run(
+                            uuid,
+                            notifications_template='programas_notificacion_pendiente_firma',
+                            send_to_groups='Jefe_Carrera_Educacion_Formacion_Docente',
+                            area=area)
+                elif(nombre_serie =='programas_educacion_lic_gest_educativa'): 
+                    op_send_by_email.run(
+                            uuid,
+                            notifications_template='programas_notificacion_pendiente_firma',
+                            send_to_groups='Jefe_Carrera_Educacion_Lic_Gest_Educativa',
                             area=area)
 
                 elif(nombre_serie =='programas_arquitextura'):
@@ -225,26 +260,19 @@ class ApruebaProgramas(DocumentOperation):
                             send_to_groups='Jefe_Carrera_Arquitextura_Dise_Interiores',
                             area=area)
 
-                elif(nombre_serie =='programas_teologia_filosofia'):
+                elif(nombre_serie =='programas_teologia_filosofia'):#Lic y Prof en filosofia
                     op_send_by_email.run(
                             uuid,
                             notifications_template='programas_notificacion_pendiente_firma',
                             send_to_groups='Jefe_Carrera_Teologia',
-                            area=area)
-                
+                            area=area)                
 
                 elif(nombre_serie =='programas_ingenieria'):#informatica
                     op_send_by_email.run(
                             uuid,
                             notifications_template='programas_notificacion_pendiente_firma',
                             send_to_groups='Jefe_Carrera_Ingenieria',
-                            area=area)
-                elif(nombre_serie =='programas_ingenieria'):
-                    op_send_by_email.run(
-                            uuid,
-                            notifications_template='programas_notificacion_pendiente_firma',
-                            send_to_groups='Jefe_Carrera_Ingenieria',
-                            area=area)
+                            area=area)                
                 elif(nombre_serie =='programas_ingenieria_seg_informatica'):
                     op_send_by_email.run(
                             uuid,
@@ -275,6 +303,18 @@ class ApruebaProgramas(DocumentOperation):
                             notifications_template='programas_notificacion_pendiente_firma',
                             send_to_groups='Jefe_Carrera_Ingenieria_Higiene_Seguridad',
                             area=area)
+                elif(nombre_serie =='programas_ingenieria_telecomunicaciones'):
+                    op_send_by_email.run(
+                            uuid,
+                            notifications_template='programas_notificacion_pendiente_firma',
+                            send_to_groups='Jefe_Carrera_Ingenieria_Telecomunicaciones',
+                            area=area)
+                elif(nombre_serie =='programas_ingenieria_minera_industriales'):
+                    op_send_by_email.run(
+                            uuid,
+                            notifications_template='programas_notificacion_pendiente_firma',
+                            send_to_groups='Jefe_Carrera_Ingenieria_Minera_Industriales',
+                            area=area)
 
                 elif(nombre_serie =='programas_vicerectorado_tecnologia'):
                     op_send_by_email.run(
@@ -282,6 +322,7 @@ class ApruebaProgramas(DocumentOperation):
                             notifications_template='programas_notificacion_pendiente_firma',
                             send_to_groups='Jefe_Carrera_Tecnologia',
                             area=area)
+
                 elif(nombre_serie =='programas_instituto_familia'):
                     op_send_by_email.run(
                             uuid,
@@ -336,6 +377,12 @@ class ApruebaProgramas(DocumentOperation):
                             uuid,
                             notifications_template='programas_notificacion_pendiente_firma',
                             send_to_groups='Jefe_Carrera_Economia_Administracion_Gestion_BES',
+                            area=area)
+                elif(nombre_serie =='programas_economia_administracion_gestion_calidad'): 
+                    op_send_by_email.run(
+                            uuid,
+                            notifications_template='programas_notificacion_pendiente_firma',
+                            send_to_groups='Jefe_Carrera_Economia_Administracion_Gestion_Calidad',
                             area=area)                
 
                 return logger.exit(
