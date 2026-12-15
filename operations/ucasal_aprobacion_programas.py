@@ -107,7 +107,7 @@ class ApruebaProgramas(DocumentOperation):
                             send_to_groups='Jefe_Carrera_Buenos_Aires',
                             area=area)
 
-                elif(nombre_serie =='programas_negocios'):
+                elif(nombre_serie =='programas_negocios'):#Direccion de RRHH
                     op_send_by_email.run(
                             uuid,
                             notifications_template='programas_notificacion_pendiente_firma',
@@ -314,6 +314,12 @@ class ApruebaProgramas(DocumentOperation):
                             uuid,
                             notifications_template='programas_notificacion_pendiente_firma',
                             send_to_groups='Jefe_Carrera_Ingenieria_Minera_Industriales',
+                            area=area)
+                elif(nombre_serie =='programas_ingenieria_cs_datos'):
+                    op_send_by_email.run(
+                            uuid,
+                            notifications_template='programas_notificacion_pendiente_firma',
+                            send_to_groups='Jefe_Carrera_Ingenieria_CS_Datos',
                             area=area)
 
                 elif(nombre_serie =='programas_vicerectorado_tecnologia'):
